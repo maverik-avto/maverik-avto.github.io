@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Маверик авто — подбор и пригон автомобилей под ключ</title>
-<meta name="description" content="Подберём машину в Европе, США, Китае или Грузии, проверим до выкупа, растаможим, оформим на вас и доставим до дома. Цена под ключ — в договоре.">
+<meta name="description" content="Подберём машину в Европе, Грузии или США, проверим до выкупа, растаможим, оформим на вас и доставим до дома. Цена под ключ — в договоре.">
 <!-- временный адрес на GitHub Pages: не индексировать, убрать при переезде на домен -->
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
@@ -108,14 +108,37 @@
   .arrow:hover{border-color:var(--tx)}
   .strip{display:flex;gap:var(--gap);overflow-x:auto;padding-bottom:var(--s2);margin-right:calc(-1*var(--pad));scrollbar-width:none;scroll-behavior:smooth}
   .strip::-webkit-scrollbar{display:none}
-  .card{flex:0 0 296px;border:1px solid var(--line)}
+  .card{flex:0 0 296px;border:1px solid var(--line);display:flex;flex-direction:column} /* 2026-11-29: карточки одной высоты, «Хочу похожую» по нижнему краю */
   .card .ph-img{aspect-ratio:4/3}
   .card .noph{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;padding:var(--s2);background:var(--ph)}
-  .card .noph b{font-family:var(--head);font-stretch:160%;font-weight:200;font-size:44px;line-height:1;text-transform:uppercase}
-  .card .body{padding:var(--s3);display:flex;flex-direction:column;gap:6px}
+  .card .noph .small{display:block;margin-top:var(--s1)}
+  .card .noph b{display:block;font-family:var(--head);font-stretch:160%;font-weight:200;font-size:44px;line-height:1;text-transform:uppercase}
+  .card .body{padding:var(--s3);display:flex;flex-direction:column;gap:6px;flex:1}
   .card .mdl{font-size:18px}
   .card .price{font-family:var(--head);font-stretch:118%;white-space:nowrap;font-weight:300;font-size:var(--price);line-height:1.1;margin-top:var(--s2)}
-  .card .more{margin-top:var(--s2);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+  .card .more{margin-top:auto;padding-top:var(--s2);align-self:flex-start;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+  /* 2026-11-29, правки Сергея: фильтр подборки по странам, японские машины через Грузию, видео */
+  .tabs{display:flex;flex-wrap:wrap;gap:var(--s1);margin:calc(-1*var(--s3)) 0 var(--s4)}
+  .tab{height:44px;padding:0 18px;border:1px solid var(--ghost);border-radius:var(--r);background:none;color:var(--mute);font:inherit;font-size:15px;cursor:pointer}
+  .tab:hover{color:var(--tx)} .tab.on{border-color:var(--tx);color:var(--tx)}
+  .card[hidden]{display:none}
+  .jp .l{grid-column:1/6} .jp .r{grid-column:7/13}
+  .jp .row{display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+  .vids{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:var(--s5)}
+  .vid video,.vid .vtg{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--ph);border-radius:var(--r);object-fit:cover}
+  .vid .vtg{position:relative;overflow:hidden;color:var(--tx);text-decoration:none}
+  .vid .vtg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.3) brightness(.75)}
+  .vbox{position:relative}
+  .vplay{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;border-radius:var(--r)}
+  .vid .vplay .play,.vid .vtg .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--acc)}
+  .vid .vplay .play::after,.vid .vtg .play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid var(--on-acc);border-top:12px solid transparent;border-bottom:12px solid transparent}
+  .vid .vtg .small{position:absolute;left:var(--s2);bottom:var(--s2)}
+  .vid figcaption{display:flex;flex-direction:column;gap:6px;margin-top:var(--s2)}
+  .vid .mdl{font-size:17px}
+  .gal-h{font-size:19px;font-weight:400;margin-top:var(--s6)}
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--s3)}
+  .gal .ph-img{display:block;aspect-ratio:4/3;border-radius:var(--r)}
+  .card .ph-img .badge{position:absolute;left:var(--s2);top:var(--s2);margin:0;background:var(--bg)}
   .badge{align-self:flex-start;font-size:13px;border:1px solid var(--acc);border-radius:4px;color:var(--acc);padding:3px 8px;margin-bottom:4px}
 
   /* 3 счёт — единственный светлый блок: пауза на обещании про цену */
@@ -220,6 +243,13 @@
     .facts div,.facts div+div{border-right:0;border-bottom:1px solid var(--line);padding:var(--s2) 0}
     .head2{flex-direction:column;align-items:start}
     .head2 .arrow{display:none}
+    .jp .l,.jp .r{grid-column:1/-1} .jp .r{margin-top:var(--s3)}
+    .jp .row{flex-direction:column;align-items:stretch} .jp .row .btn{width:100%}
+    .vids{display:flex;overflow-x:auto;margin-right:calc(-1*var(--pad));scrollbar-width:none;padding-bottom:var(--s2)}
+    .vids::-webkit-scrollbar{display:none}
+    .vid{flex:0 0 72%}
+    .gal{grid-template-columns:repeat(2,1fr)}
+    .tabs{margin-top:calc(-1*var(--s2))}
     .card{flex-basis:300px}
     .list{grid-template-columns:1fr}
     .bill .r{margin-top:var(--s4)}
@@ -342,7 +372,7 @@
   </figure>
   <div class="g">
     <div class="txt">
-      <div class="label a-in">Европа&nbsp;· США&nbsp;· Китай&nbsp;· Грузия</div>
+      <div class="label a-in">Европа&nbsp;· Грузия&nbsp;· США</div>
       <h1>Подберём, проверим и&nbsp;пригоним автомобиль до&nbsp;вашего дома</h1>
       <p class="lead a-in">Подбираем машину за&nbsp;рубежом, наш специалист осматривает её&nbsp;на&nbsp;месте. Затем выкупаем, растаможиваем, оформляем на&nbsp;вас и&nbsp;доставляем до&nbsp;дома.</p>
       <div class="row a-in"><a class="btn" href="#fin">Подобрать машину</a><a class="link" href="#cars">Смотреть машины</a></div>
@@ -361,15 +391,33 @@
     <div><h2>Машины с&nbsp;ценой под&nbsp;ключ</h2><p class="mute" style="margin-top:var(--s2)"><span class="num" data-to="63">63</span>&nbsp;предложения за&nbsp;последние три месяца в&nbsp;нашем канале. Цена полная&nbsp;— до&nbsp;вашего города, по&nbsp;курсу на&nbsp;дату поста.</p></div>
     <div class="ctrl"><span>MAX&nbsp;· Telegram</span><button class="arrow" data-dir="-1" aria-label="Назад">←</button><button class="arrow" data-dir="1" aria-label="Вперёд">→</button></div>
   </div>
+  <div class="tabs" role="group" aria-label="Откуда машина"><button class="tab on" data-f="all" aria-pressed="true">Все</button><button class="tab" data-f="eu" aria-pressed="false">Европа</button><button class="tab" data-f="ge" aria-pressed="false">Грузия и&nbsp;США</button><button class="tab" data-f="jp" aria-pressed="false">Япония через Грузию</button></div>
   <div class="strip">
-    <div class="card"><div class="ph-img"><img src="img/kanal-02-trailblazer.jpg" alt="Chevrolet Trailblazer" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">Chevrolet Trailblazer</span><span class="small mute">10/2022&nbsp;· 72&nbsp;300&nbsp;км&nbsp;· из&nbsp;Грузии</span><span class="price"><span class="num" data-to="1480000">1&nbsp;480&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;29.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
-    <div class="card"><div class="ph-img"><img src="img/kanal-03-forte.jpg" alt="Kia Forte" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">Kia Forte</span><span class="small mute">12/2021&nbsp;· 59&nbsp;400&nbsp;км&nbsp;· из&nbsp;Грузии</span><span class="price"><span class="num" data-to="1790000">1&nbsp;790&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· за&nbsp;7&nbsp;дней&nbsp;· пост от&nbsp;15.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
-    <div class="card"><div class="ph-img"><img src="img/kanal-04-kona.jpg" alt="Hyundai Kona" loading="lazy" width="600" height="450"></div><div class="body"><span class="mdl">Hyundai Kona</span><span class="small mute">2022&nbsp;· 72&nbsp;000&nbsp;км&nbsp;· из&nbsp;Грузии</span><span class="price"><span class="num" data-to="1850000">1&nbsp;850&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;30.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
-    <div class="card"><div class="ph-img"><img src="img/kanal-05-rogue.jpg" alt="Nissan Rogue Sport" loading="lazy" width="600" height="450"></div><div class="body"><span class="mdl">Nissan Rogue Sport</span><span class="small mute">09/2022&nbsp;· 75&nbsp;000&nbsp;км&nbsp;· из&nbsp;Грузии</span><span class="price"><span class="num" data-to="2215000">2&nbsp;215&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;01.11.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
-    <div class="card"><div class="ph-img"><img src="img/kanal-06-tiguan.jpg" alt="Volkswagen Tiguan" loading="lazy" width="664" height="498"></div><div class="body"><span class="mdl">Volkswagen Tiguan</span><span class="small mute">2023&nbsp;· 95&nbsp;000&nbsp;км&nbsp;· из&nbsp;Германии</span><span class="price"><span class="num" data-to="3060000">3&nbsp;060&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;02.11.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
-    <div class="card"><div class="noph"><span class="small mute">Фото есть только в&nbsp;видео канала</span><b>Jetta</b></div><div class="body"><span class="badge">Выкупили для&nbsp;клиента</span><span class="mdl">Volkswagen Jetta</span><span class="small mute">12/2021&nbsp;· 52&nbsp;320&nbsp;км&nbsp;· из&nbsp;Грузии</span><span class="price"><span class="num" data-to="2000000">2&nbsp;000&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;21.09.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="eu"><div class="ph-img"><img src="img/kanal-07-bmw-118i.jpg" alt="BMW 1-Series 118i" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">BMW 1-Series 118i</span><span class="small mute">2023&nbsp;· 140&nbsp;750&nbsp;км&nbsp;· из&nbsp;Германии</span><span class="price">от&nbsp;<span class="num" data-to="2450000">2&nbsp;450&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;04.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="eu"><div class="ph-img"><img src="img/kanal-08-peugeot-3008.jpg" alt="Peugeot 3008" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">Peugeot 3008</span><span class="small mute">2022&nbsp;· 83&nbsp;000&nbsp;км&nbsp;· из&nbsp;Германии</span><span class="price">от&nbsp;<span class="num" data-to="2475000">2&nbsp;475&nbsp;000</span>&nbsp;₽</span><span class="small mute">с&nbsp;растаможкой и&nbsp;документами&nbsp;· пост от&nbsp;21.11.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="eu"><div class="ph-img"><img src="img/kanal-06-tiguan.jpg" alt="Volkswagen Tiguan" loading="lazy" width="664" height="498"></div><div class="body"><span class="mdl">Volkswagen Tiguan</span><span class="small mute">2023&nbsp;· 95&nbsp;000&nbsp;км&nbsp;· из&nbsp;Германии</span><span class="price">от&nbsp;<span class="num" data-to="3060000">3&nbsp;060&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;02.11.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="eu"><div class="ph-img"><img src="img/kanal-09-octavia.jpg" alt="Skoda Octavia Combi" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">Skoda Octavia Combi</span><span class="small mute">2023&nbsp;· 71&nbsp;000&nbsp;км&nbsp;· из&nbsp;Германии</span><span class="price">от&nbsp;<span class="num" data-to="3270000">3&nbsp;270&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;20.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="eu"><div class="ph-img"><img src="img/kanal-10-bmw-x1.jpg" alt="BMW X1" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">BMW X1 sDrive18d</span><span class="small mute">10/2022&nbsp;· 105&nbsp;400&nbsp;км&nbsp;· из&nbsp;Германии</span><span class="price">от&nbsp;<span class="num" data-to="3500000">3&nbsp;500&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;26.09.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="eu"><div class="ph-img"><img src="img/kanal-11-multivan.jpg" alt="Volkswagen Multivan T6" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">Volkswagen Multivan T6</span><span class="small mute">2022&nbsp;· 42&nbsp;600&nbsp;км&nbsp;· из&nbsp;Германии</span><span class="price">от&nbsp;<span class="num" data-to="5550000">5&nbsp;550&nbsp;000</span>&nbsp;₽</span><span class="small mute">с&nbsp;растаможкой и&nbsp;документами&nbsp;· пост от&nbsp;24.11.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="eu"><div class="ph-img"><img src="img/kanal-12-mercedes-cle.jpg" alt="Mercedes-Benz CLE 260 Coupe" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">Mercedes-Benz CLE 260 Coupe</span><span class="small mute">08/2024&nbsp;· 4&nbsp;000&nbsp;км&nbsp;· из&nbsp;Германии</span><span class="price">от&nbsp;<span class="num" data-to="6650000">6&nbsp;650&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;14.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="eu"><div class="ph-img"><img src="img/kanal-13-bmw-5.jpg" alt="BMW 5-Series 523d xDrive" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">BMW 5-Series 523d xDrive</span><span class="small mute">2024&nbsp;· 38&nbsp;000&nbsp;км&nbsp;· из&nbsp;Германии</span><span class="price">от&nbsp;<span class="num" data-to="6750000">6&nbsp;750&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;02.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="jp"><div class="ph-img"><img src="img/kanal-14-honda-freed.jpg" alt="Honda Freed Hybrid" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">Honda Freed Hybrid</span><span class="small mute">2021&nbsp;· 70&nbsp;000&nbsp;км&nbsp;· из&nbsp;Японии</span><span class="price">от&nbsp;<span class="num" data-to="1390000">1&nbsp;390&nbsp;000</span>&nbsp;₽</span><span class="small mute">через Грузию&nbsp;· под&nbsp;ключ&nbsp;· пост от&nbsp;21.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="ge"><div class="ph-img"><img src="img/kanal-02-trailblazer.jpg" alt="Chevrolet Trailblazer" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">Chevrolet Trailblazer</span><span class="small mute">10/2022&nbsp;· 72&nbsp;300&nbsp;км&nbsp;· из&nbsp;Грузии</span><span class="price">от&nbsp;<span class="num" data-to="1480000">1&nbsp;480&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;29.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="ge"><div class="ph-img"><img src="img/kanal-03-forte.jpg" alt="Kia Forte" loading="lazy" width="800" height="600"></div><div class="body"><span class="mdl">Kia Forte</span><span class="small mute">12/2021&nbsp;· 59&nbsp;400&nbsp;км&nbsp;· из&nbsp;Грузии</span><span class="price">от&nbsp;<span class="num" data-to="1790000">1&nbsp;790&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· за&nbsp;7&nbsp;дней&nbsp;· пост от&nbsp;15.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="ge"><div class="ph-img"><img src="img/kanal-04-kona.jpg" alt="Hyundai Kona" loading="lazy" width="600" height="450"></div><div class="body"><span class="mdl">Hyundai Kona</span><span class="small mute">2022&nbsp;· 72&nbsp;000&nbsp;км&nbsp;· из&nbsp;Грузии</span><span class="price">от&nbsp;<span class="num" data-to="1850000">1&nbsp;850&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;30.10.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="ge"><div class="ph-img"><img src="img/kanal-05-rogue.jpg" alt="Nissan Rogue Sport" loading="lazy" width="600" height="450"></div><div class="body"><span class="mdl">Nissan Rogue Sport</span><span class="small mute">09/2022&nbsp;· 75&nbsp;000&nbsp;км&nbsp;· из&nbsp;Грузии</span><span class="price">от&nbsp;<span class="num" data-to="2215000">2&nbsp;215&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;01.11.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
+    <div class="card" data-from="ge"><div class="ph-img"><img src="img/kanal-01-jetta.jpg" alt="Volkswagen Jetta" loading="lazy" width="800" height="600"><span class="badge">Выкупили для&nbsp;клиента</span></div><div class="body"><span class="mdl">Volkswagen Jetta</span><span class="small mute">12/2021&nbsp;· 52&nbsp;320&nbsp;км&nbsp;· из&nbsp;Грузии</span><span class="price">от&nbsp;<span class="num" data-to="2000000">2&nbsp;000&nbsp;000</span>&nbsp;₽</span><span class="small mute">под&nbsp;ключ&nbsp;· пост от&nbsp;21.09.2026</span><a class="more" href="#fin">Хочу похожую</a></div></div>
   </div>
   <p class="small mute" style="margin-top:var(--s3)">Точную цену посчитаем под&nbsp;вашу машину и&nbsp;закрепим в&nbsp;договоре.</p>
+</div></section>
+
+<section class="sec jp-sec" id="japan"><div class="wrap g jp">
+  <div class="l"><h2>Японские машины через Грузию</h2></div>
+  <div class="r">
+    <p class="lead">В&nbsp;Грузию привозят много японских машин с&nbsp;правым рулём. Забрать такую машину из&nbsp;Грузии выходит дешевле, чем везти её&nbsp;из&nbsp;самой Японии или&nbsp;через Владивосток. Мы&nbsp;уже проверили этот путь на&nbsp;деле.</p>
+    <p class="mute" style="margin-top:var(--s3)">Например, Honda Freed Hybrid 2021&nbsp;года, 70&nbsp;000&nbsp;км&nbsp;— от&nbsp;1&nbsp;390&nbsp;000&nbsp;₽ под&nbsp;ключ до&nbsp;вашего дома (пост от&nbsp;21.10.2026).</p>
+    <div class="row" style="margin-top:var(--s4)"><a class="btn" href="#fin">Подобрать японскую машину</a><a class="link" href="#cars" data-show="jp">Смотреть в&nbsp;подборке</a></div>
+  </div>
 </div></section>
 
 <section class="sec bill-sec" id="price"><div class="wrap g bill">
@@ -388,7 +436,7 @@
   <p class="mute" style="margin-top:var(--s2)">Пять этапов. На&nbsp;каждом&nbsp;— фото- и&nbsp;видеоотчёт.</p>
   <div class="route"><div class="track"></div><div class="line"></div><div class="steps">
     <div><div class="dot"></div><span class="n">01</span><h3>Расчёт и&nbsp;договор</h3><p class="small">Вы&nbsp;присылаете модель или&nbsp;бюджет и&nbsp;город. Мы&nbsp;считаем цену под&nbsp;ключ.</p><p class="get">Цена фиксируется в&nbsp;договоре</p></div>
-    <div><div class="dot"></div><span class="n">02</span><h3>Подбор</h3><p class="small">Ищем варианты в&nbsp;Европе, США, Китае и&nbsp;Грузии.</p><p class="get">Нашли машину сами&nbsp;— посмотрим её</p></div>
+    <div><div class="dot"></div><span class="n">02</span><h3>Подбор</h3><p class="small">Ищем варианты в&nbsp;Европе, Грузии и&nbsp;США. Японские машины с&nbsp;правым рулём&nbsp;— через Грузию.</p><p class="get">Нашли машину сами&nbsp;— посмотрим её</p></div>
     <div><div class="dot"></div><span class="n">03</span><h3>Осмотр на&nbsp;месте</h3><p class="small">Специалист лично проверяет кузов и&nbsp;окрас, проводит диагностику, сверяет документы.</p><p class="get">Не&nbsp;подошла&nbsp;— ищем другую</p></div>
     <div><div class="dot"></div><span class="n">04</span><h3>Выкуп и&nbsp;оформление</h3><p class="small">Выкупаем машину и&nbsp;оформляем на&nbsp;вас.</p><p class="get">Вы&nbsp;— первый собственник в&nbsp;России</p></div>
     <div><div class="dot"></div><span class="n">05</span><h3>Доставка до&nbsp;дома</h3><p class="small">Растаможиваем, получаем СБКТС и&nbsp;ЭПТС, привозим в&nbsp;ваш город.</p><p class="get">Весь путь&nbsp;— до&nbsp;45&nbsp;дней</p></div>
@@ -415,6 +463,20 @@
   </div>
 </div></section>
 
+<section class="sec" id="video"><div class="wrap">
+  <h2>Фото и&nbsp;видео с&nbsp;подборов</h2>
+  <p class="mute" style="margin-top:var(--s2)">Снимаем каждую машину: осмотр, выкуп, доставку. Такие видео вы&nbsp;получаете по&nbsp;своей машине.</p>
+  <div class="vids">
+    <figure class="vid"><div class="vbox"><video playsinline preload="none" poster="video/osmotr-honda-freed.jpg" width="360" height="640"><source src="video/osmotr-honda-freed.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Смотреть видео"><span class="play" aria-hidden="true"></span></button></div><figcaption><span class="mdl">Honda Freed с&nbsp;правым рулём: меряем кузов толщиномером</span><span class="small mute">видео из&nbsp;канала, 28.10.2026</span></figcaption></figure>
+    <figure class="vid"><div class="vbox"><video playsinline preload="none" poster="video/osmotr-kia-seltos.jpg" width="360" height="640"><source src="video/osmotr-kia-seltos.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Смотреть видео"><span class="play" aria-hidden="true"></span></button></div><figcaption><span class="mdl">Kia Seltos: осмотр кузова, салона и&nbsp;багажника</span><span class="small mute">видео из&nbsp;канала, 23.09.2026</span></figcaption></figure>
+    <figure class="vid"><a class="vtg" href="https://t.me/avto_pod_zakaz30/4351" target="_blank" rel="noopener"><img src="video/vykup-bmw-x1.jpg" alt="" loading="lazy" width="180" height="320"><span class="play" aria-hidden="true"></span><span class="small">Смотреть в&nbsp;Telegram&nbsp;↗</span></a><figcaption><span class="mdl">Выкупили BMW X1 из&nbsp;Германии для&nbsp;клиента из&nbsp;Астрахани</span><span class="small mute">видео в&nbsp;канале, 18.11.2026</span></figcaption></figure>
+    <figure class="vid"><a class="vtg" href="https://t.me/avto_pod_zakaz30/3897" target="_blank" rel="noopener"><img src="video/dostavka-mercedes.jpg" alt="" loading="lazy" width="180" height="320"><span class="play" aria-hidden="true"></span><span class="small">Смотреть в&nbsp;Telegram&nbsp;↗</span></a><figcaption><span class="mdl">Машина из&nbsp;Германии приехала к&nbsp;клиентке в&nbsp;Астрахань</span><span class="small mute">видео в&nbsp;канале, 29.09.2026</span></figcaption></figure>
+  </div>
+  <h3 class="gal-h">Volkswagen Jetta, которую выкупили для&nbsp;клиента</h3>
+  <p class="small mute">Снимки с&nbsp;осмотра 20.09.2026, 12/2021, 52&nbsp;320&nbsp;км.</p>
+  <div class="gal"><a class="ph-img" href="img/jetta/1-speredi.webp" target="_blank"><img src="img/jetta/1-speredi.webp" alt="Volkswagen Jetta: спереди" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/jetta/2-sboku.webp" target="_blank"><img src="img/jetta/2-sboku.webp" alt="Volkswagen Jetta: сбоку" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/jetta/3-szadi.webp" target="_blank"><img src="img/jetta/3-szadi.webp" alt="Volkswagen Jetta: сзади" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/jetta/4-salon.webp" target="_blank"><img src="img/jetta/4-salon.webp" alt="Volkswagen Jetta: руль и панель" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/jetta/5-sidenya.webp" target="_blank"><img src="img/jetta/5-sidenya.webp" alt="Volkswagen Jetta: салон" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/jetta/6-koleso.webp" target="_blank"><img src="img/jetta/6-koleso.webp" alt="Volkswagen Jetta: колесо" loading="lazy" width="900" height="675"></a></div>
+</div></section>
+
 <div class="run" aria-hidden="true"><div class="run-in"><span class="rb">Сказали&nbsp;— сделали</span>&nbsp;· <span class="rb">Сказали&nbsp;— сделали</span>&nbsp;· <span class="rb">Сказали&nbsp;— сделали</span>&nbsp;· <span class="rb">Сказали&nbsp;— сделали</span>&nbsp;·</div><p class="run-m"><span class="rb">Сказали&nbsp;—</span><span class="rb">сделали</span></p></div>
 
 <section class="sec" style="border-top:0;padding-top:var(--s6)"><div class="wrap">
@@ -433,7 +495,7 @@
   <div class="r">
     <details open><summary>Цена может измениться?</summary><p>Нет. Цену под&nbsp;ключ фиксируем в&nbsp;договоре.</p></details>
     <details><summary>Сколько ждать машину?</summary><p>До&nbsp;45&nbsp;дней от&nbsp;заявки до&nbsp;вашего дома. Машины из&nbsp;нашего канала&nbsp;— около 7&nbsp;дней.</p></details>
-    <details><summary>Откуда вы&nbsp;привозите машины?</summary><p>Из&nbsp;Европы, США, Китая и&nbsp;Грузии. Там мы&nbsp;ищем, проверяем и&nbsp;выкупаем машины.</p></details>
+    <details><summary>Откуда вы&nbsp;привозите машины?</summary><p>Из&nbsp;Европы, Грузии и&nbsp;США. Там мы&nbsp;ищем, проверяем и&nbsp;выкупаем машины. Японские машины с&nbsp;правым рулём возим через Грузию: так дешевле, чем из&nbsp;Японии или через Владивосток.</p></details>
     <details><summary>На&nbsp;кого оформляется машина?</summary><p>На&nbsp;вас. Машина растаможивается и&nbsp;оформляется сразу на&nbsp;ваше имя&nbsp;— вы&nbsp;первый собственник в&nbsp;России.</p></details>
     <details><summary>Как&nbsp;вы&nbsp;проверяете машину?</summary><p>Специалист лично осматривает её&nbsp;на&nbsp;месте: кузов и&nbsp;окрас, диагностика, документы. Фото и&nbsp;видео присылаем до&nbsp;выкупа.</p></details>
     <details><summary>Что&nbsp;если машина не&nbsp;подойдёт после осмотра?</summary><p>Не&nbsp;выкупаем её&nbsp;и&nbsp;ищем другую.</p></details>
@@ -482,6 +544,15 @@
   /* лента машин: стрелки */
   const strip=document.querySelector('.strip');
   document.querySelectorAll('.arrow').forEach(a=>a.onclick=()=>strip.scrollBy({left:a.dataset.dir*320}));
+  /* видео: своя кнопка, как у видео из Telegram; панель плеера — после нажатия */
+  document.querySelectorAll('.vplay').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling;v.controls=true;v.play();b.remove();});
+  /* фильтр подборки по странам (2026-11-29) */
+  (()=>{const tabs=[...document.querySelectorAll('.tab')], cards=[...document.querySelectorAll('.strip .card')], st=document.querySelector('.strip');
+    const show=f=>{tabs.forEach(t=>{const on=t.dataset.f===f;t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);});
+      cards.forEach(c=>c.hidden=!(f==='all'||c.dataset.from===f)); st.scrollLeft=0;};
+    tabs.forEach(t=>t.onclick=()=>show(t.dataset.f));
+    document.querySelectorAll('[data-show]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.show)));
+  })();
 
   /* заявка: шаблон сразу подставляется в WhatsApp; «Скопировать текст» кладёт его в буфер обмена */
   const msg=document.getElementById('msg'), tpl=msg?msg.textContent.trim():'';
