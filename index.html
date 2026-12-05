@@ -124,7 +124,9 @@
   .card[hidden]{display:none}
   .jp .l{grid-column:1/6} .jp .r{grid-column:7/13}
   .jp .row{display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
-  .vids{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:var(--s5)}
+  .vids{display:flex;gap:var(--gap);overflow-x:auto;margin-right:calc(-1*var(--pad));padding-bottom:var(--s2);scrollbar-width:none;scroll-behavior:smooth}
+  .vids::-webkit-scrollbar{display:none}
+  .vid{flex:0 0 calc((100% - var(--pad) - 3*var(--gap))/4)}
   .vid video,.vid .vtg{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--ph);border-radius:var(--r);object-fit:cover}
   .vid .vtg{position:relative;overflow:hidden;color:var(--tx);text-decoration:none}
   .vid .vtg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.3) brightness(.75)}
@@ -138,6 +140,10 @@
   .gal-h{font-size:19px;font-weight:400;margin-top:var(--s6)}
   .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--s3)}
   .gal .ph-img{display:block;aspect-ratio:4/3;border-radius:var(--r)}
+  .gal.feat .ph-img:first-child{grid-column:span 2;aspect-ratio:auto}
+  .gal.feat .ph-img:first-child img{position:absolute;inset:0}
+  .tabs.gtabs{margin:var(--s6) 0 0}
+  .gpane .gal-h{margin-top:var(--s4)}
   .card .ph-img .badge{position:absolute;left:var(--s2);top:var(--s2);margin:0;background:var(--bg)}
   .badge{align-self:flex-start;font-size:13px;border:1px solid var(--acc);border-radius:4px;color:var(--acc);padding:3px 8px;margin-bottom:4px}
 
@@ -249,6 +255,7 @@
     .vids::-webkit-scrollbar{display:none}
     .vid{flex:0 0 72%}
     .gal{grid-template-columns:repeat(2,1fr)}
+    .gal.feat .ph-img:first-child{aspect-ratio:8/3}
     .tabs{margin-top:calc(-1*var(--s2))}
     .card{flex-basis:300px}
     .list{grid-template-columns:1fr}
@@ -464,17 +471,39 @@
 </div></section>
 
 <section class="sec" id="video"><div class="wrap">
-  <h2>Фото и&nbsp;видео с&nbsp;подборов</h2>
-  <p class="mute" style="margin-top:var(--s2)">Снимаем каждую машину: осмотр, выкуп, доставку. Такие видео вы&nbsp;получаете по&nbsp;своей машине.</p>
+  <div class="head2">
+    <div><h2>Фото и&nbsp;видео с&nbsp;подборов</h2><p class="mute" style="margin-top:var(--s2)">Снимаем каждую машину: осмотр, выкуп, доставку. Такие видео вы&nbsp;получаете по&nbsp;своей машине.</p></div>
+    <div class="ctrl"><button class="arrow" data-dir="-1" aria-label="Назад">←</button><button class="arrow" data-dir="1" aria-label="Вперёд">→</button></div>
+  </div>
   <div class="vids">
     <figure class="vid"><div class="vbox"><video playsinline preload="none" poster="video/osmotr-honda-freed.jpg" width="360" height="640"><source src="video/osmotr-honda-freed.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Смотреть видео"><span class="play" aria-hidden="true"></span></button></div><figcaption><span class="mdl">Honda Freed с&nbsp;правым рулём: меряем кузов толщиномером</span><span class="small mute">видео из&nbsp;канала, 28.10.2026</span></figcaption></figure>
     <figure class="vid"><div class="vbox"><video playsinline preload="none" poster="video/osmotr-kia-seltos.jpg" width="360" height="640"><source src="video/osmotr-kia-seltos.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Смотреть видео"><span class="play" aria-hidden="true"></span></button></div><figcaption><span class="mdl">Kia Seltos: осмотр кузова, салона и&nbsp;багажника</span><span class="small mute">видео из&nbsp;канала, 23.09.2026</span></figcaption></figure>
     <figure class="vid"><a class="vtg" href="https://t.me/avto_pod_zakaz30/4351" target="_blank" rel="noopener"><img src="video/vykup-bmw-x1.jpg" alt="" loading="lazy" width="180" height="320"><span class="play" aria-hidden="true"></span><span class="small">Смотреть в&nbsp;Telegram&nbsp;↗</span></a><figcaption><span class="mdl">Выкупили BMW X1 из&nbsp;Германии для&nbsp;клиента из&nbsp;Астрахани</span><span class="small mute">видео в&nbsp;канале, 18.11.2026</span></figcaption></figure>
     <figure class="vid"><a class="vtg" href="https://t.me/avto_pod_zakaz30/3897" target="_blank" rel="noopener"><img src="video/dostavka-mercedes.jpg" alt="" loading="lazy" width="180" height="320"><span class="play" aria-hidden="true"></span><span class="small">Смотреть в&nbsp;Telegram&nbsp;↗</span></a><figcaption><span class="mdl">Машина из&nbsp;Германии приехала к&nbsp;клиентке в&nbsp;Астрахань</span><span class="small mute">видео в&nbsp;канале, 29.09.2026</span></figcaption></figure>
+    <figure class="vid"><div class="vbox"><video playsinline preload="none" poster="video/dostavka-bmw-m4.jpg" width="360" height="640"><source src="video/dostavka-bmw-m4.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Смотреть видео"><span class="play" aria-hidden="true"></span></button></div><figcaption><span class="mdl">BMW M4 Competition уже в&nbsp;Грузии, дальше&nbsp;— к&nbsp;клиенту в&nbsp;Астрахань</span><span class="small mute">видео с&nbsp;доставки, август 2025</span></figcaption></figure>
+    <figure class="vid"><div class="vbox"><video playsinline preload="none" poster="video/germaniya-salon.jpg" width="360" height="640"><source src="video/germaniya-salon.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Смотреть видео"><span class="play" aria-hidden="true"></span></button></div><figcaption><span class="mdl">Смотрим машины в&nbsp;салоне в&nbsp;Германии</span><span class="small mute">поездка в&nbsp;Германию, июнь 2025</span></figcaption></figure>
   </div>
+  <div class="tabs gtabs" role="group" aria-label="Фотоотчёт по машине"><button class="tab on" data-g="m4" aria-pressed="true">BMW M4</button><button class="tab" data-g="v" aria-pressed="false">Mercedes V-Class</button><button class="tab" data-g="jetta" aria-pressed="false">Volkswagen Jetta</button><button class="tab" data-g="de" aria-pressed="false">Поездка в&nbsp;Германию</button></div>
+  <div class="gpane" data-g="m4">
+  <h3 class="gal-h">BMW M4 Competition для&nbsp;клиента из&nbsp;Астрахани</h3>
+  <p class="small mute">07/2022, 13&nbsp;300&nbsp;км. Купили в&nbsp;Германии, через Болгарию и&nbsp;Грузию привезли в&nbsp;Астрахань в&nbsp;августе 2025&nbsp;года. Клиенту обошлась в&nbsp;8&nbsp;500&nbsp;000&nbsp;₽ под&nbsp;ключ, с&nbsp;документами и&nbsp;доставкой.</p>
+  <div class="gal feat"><a class="ph-img" href="img/bmw-m4/1-na-evakuatore.webp" target="_blank"><img src="img/bmw-m4/1-na-evakuatore.webp" alt="BMW M4 Competition на эвакуаторе" loading="lazy" width="1800" height="675"></a><a class="ph-img" href="img/bmw-m4/2-speredi.webp" target="_blank"><img src="img/bmw-m4/2-speredi.webp" alt="BMW M4 Competition: спереди" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/bmw-m4/3-szadi.webp" target="_blank"><img src="img/bmw-m4/3-szadi.webp" alt="BMW M4 Competition: сзади" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/bmw-m4/4-speredi-krupno.webp" target="_blank"><img src="img/bmw-m4/4-speredi-krupno.webp" alt="BMW M4 Competition: решётка и фары" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/bmw-m4/5-na-avtovoze.webp" target="_blank"><img src="img/bmw-m4/5-na-avtovoze.webp" alt="BMW M4 Competition на автовозе" loading="lazy" width="900" height="675"></a></div>
+  </div>
+  <div class="gpane" data-g="v" hidden>
+  <h3 class="gal-h">Mercedes-Benz V-Class 300 long для&nbsp;клиента из&nbsp;Астрахани</h3>
+  <p class="small mute">2021, 35&nbsp;000&nbsp;км, дизель 237&nbsp;л.с. Купили в&nbsp;Германии, через Батуми привезли в&nbsp;Астрахань в&nbsp;августе 2025&nbsp;года.</p>
+  <div class="gal"><a class="ph-img" href="img/mercedes-v/1-speredi.webp" target="_blank"><img src="img/mercedes-v/1-speredi.webp" alt="Mercedes-Benz V-Class: спереди" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/mercedes-v/2-szadi.webp" target="_blank"><img src="img/mercedes-v/2-szadi.webp" alt="Mercedes-Benz V-Class: сзади" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/mercedes-v/3-speredi-krupno.webp" target="_blank"><img src="img/mercedes-v/3-speredi-krupno.webp" alt="Mercedes-Benz V-Class: решётка и фары" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/mercedes-v/4-salon.webp" target="_blank"><img src="img/mercedes-v/4-salon.webp" alt="Mercedes-Benz V-Class: руль и панель" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/mercedes-v/5-vtoroy-ryad.webp" target="_blank"><img src="img/mercedes-v/5-vtoroy-ryad.webp" alt="Mercedes-Benz V-Class: второй ряд" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/mercedes-v/6-ekran.webp" target="_blank"><img src="img/mercedes-v/6-ekran.webp" alt="Mercedes-Benz V-Class: экран и консоль" loading="lazy" width="900" height="675"></a></div>
+  </div>
+  <div class="gpane" data-g="jetta" hidden>
   <h3 class="gal-h">Volkswagen Jetta, которую выкупили для&nbsp;клиента</h3>
   <p class="small mute">Снимки с&nbsp;осмотра 20.09.2026, 12/2021, 52&nbsp;320&nbsp;км.</p>
   <div class="gal"><a class="ph-img" href="img/jetta/1-speredi.webp" target="_blank"><img src="img/jetta/1-speredi.webp" alt="Volkswagen Jetta: спереди" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/jetta/2-sboku.webp" target="_blank"><img src="img/jetta/2-sboku.webp" alt="Volkswagen Jetta: сбоку" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/jetta/3-szadi.webp" target="_blank"><img src="img/jetta/3-szadi.webp" alt="Volkswagen Jetta: сзади" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/jetta/4-salon.webp" target="_blank"><img src="img/jetta/4-salon.webp" alt="Volkswagen Jetta: руль и панель" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/jetta/5-sidenya.webp" target="_blank"><img src="img/jetta/5-sidenya.webp" alt="Volkswagen Jetta: салон" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/jetta/6-koleso.webp" target="_blank"><img src="img/jetta/6-koleso.webp" alt="Volkswagen Jetta: колесо" loading="lazy" width="900" height="675"></a></div>
+  </div>
+  <div class="gpane" data-g="de" hidden>
+  <h3 class="gal-h">Поездка в&nbsp;Германию</h3>
+  <p class="small mute">В&nbsp;июне 2025&nbsp;года команда съездила в&nbsp;Германию: смотрели машины в&nbsp;салонах, наладили контакты и&nbsp;проложили маршруты доставки.</p>
+  <div class="gal"><a class="ph-img" href="img/germaniya/1-bmw-x5.webp" target="_blank"><img src="img/germaniya/1-bmw-x5.webp" alt="BMW X5 в салоне в Германии" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/germaniya/2-mercedes-s.webp" target="_blank"><img src="img/germaniya/2-mercedes-s.webp" alt="Mercedes-Benz S-Class в салоне в Германии" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/germaniya/3-mercedes-amg-gt.webp" target="_blank"><img src="img/germaniya/3-mercedes-amg-gt.webp" alt="Mercedes-AMG GT в салоне в Германии" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/germaniya/4-mercedes-g.webp" target="_blank"><img src="img/germaniya/4-mercedes-g.webp" alt="Mercedes-Benz G-Class в салоне в Германии" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/germaniya/5-mercedes-e.webp" target="_blank"><img src="img/germaniya/5-mercedes-e.webp" alt="Mercedes-Benz E-Class в салоне в Германии" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/germaniya/6-bmw.webp" target="_blank"><img src="img/germaniya/6-bmw.webp" alt="Зелёный BMW в салоне в Германии" loading="lazy" width="900" height="675"></a></div>
+  </div>
 </div></section>
 
 <div class="run" aria-hidden="true"><div class="run-in"><span class="rb">Сказали&nbsp;— сделали</span>&nbsp;· <span class="rb">Сказали&nbsp;— сделали</span>&nbsp;· <span class="rb">Сказали&nbsp;— сделали</span>&nbsp;· <span class="rb">Сказали&nbsp;— сделали</span>&nbsp;·</div><p class="run-m"><span class="rb">Сказали&nbsp;—</span><span class="rb">сделали</span></p></div>
@@ -541,17 +570,22 @@
   const html=document.documentElement, q=new URLSearchParams(location.search);
   const STATIC=q.has('static')||matchMedia('(prefers-reduced-motion: reduce)').matches||!window.gsap;
 
-  /* лента машин: стрелки */
-  const strip=document.querySelector('.strip');
-  document.querySelectorAll('.arrow').forEach(a=>a.onclick=()=>strip.scrollBy({left:a.dataset.dir*320}));
+  /* ленты машин и видео: стрелки листают ленту своего блока на одну карточку */
+  document.querySelectorAll('.arrow').forEach(a=>a.onclick=()=>{const s=a.closest('.wrap').querySelector('.strip,.vids'), c=[...s.children].find(x=>!x.hidden);
+    s.scrollBy({left:a.dataset.dir*(c?c.getBoundingClientRect().width+(parseFloat(getComputedStyle(s).columnGap)||0):320)});});
   /* видео: своя кнопка, как у видео из Telegram; панель плеера — после нажатия */
   document.querySelectorAll('.vplay').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling;v.controls=true;v.play();b.remove();});
   /* фильтр подборки по странам (2026-11-29) */
-  (()=>{const tabs=[...document.querySelectorAll('.tab')], cards=[...document.querySelectorAll('.strip .card')], st=document.querySelector('.strip');
+  (()=>{const tabs=[...document.querySelectorAll('#cars .tab')], cards=[...document.querySelectorAll('.strip .card')], st=document.querySelector('.strip');
     const show=f=>{tabs.forEach(t=>{const on=t.dataset.f===f;t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);});
       cards.forEach(c=>c.hidden=!(f==='all'||c.dataset.from===f)); st.scrollLeft=0;};
     tabs.forEach(t=>t.onclick=()=>show(t.dataset.f));
     document.querySelectorAll('[data-show]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.show)));
+  })();
+  /* фотоотчёты по машинам: вкладки (2026-12-05) */
+  (()=>{const gt=[...document.querySelectorAll('.gtabs .tab')], panes=[...document.querySelectorAll('.gpane')];
+    gt.forEach(t=>t.onclick=()=>{gt.forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+      panes.forEach(p=>p.hidden=p.dataset.g!==t.dataset.g); if(window.ScrollTrigger) ScrollTrigger.refresh();});
   })();
 
   /* заявка: шаблон сразу подставляется в WhatsApp; «Скопировать текст» кладёт его в буфер обмена */
