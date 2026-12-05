@@ -21,9 +21,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wdth,wght@50..200,100..900&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- шрифты и анимации лежат на самом сайте: не зависят от Google и чужих серверов (2026-12-05) -->
+<link rel="preload" href="fonts/science-gothic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
     /* общие: оранжевый — единственный акцент; текст на нём только чёрный (6,3:1) */
@@ -87,6 +88,8 @@
   .lg{display:block;height:32px;width:auto;aspect-ratio:18180/3080;color:var(--tx)} /* на сайте без охранного поля: поле даёт отступ шапки */
   nav{display:flex;gap:var(--s4);font-size:15px;color:var(--mute)} nav a{text-decoration:none} nav a:hover{color:var(--tx)}
   header .btn{height:44px;padding:0 20px;font-size:15px}
+  header .hr{display:flex;align-items:center;gap:var(--s3)} /* 2026-12-05: телефон в шапке — для тех, кому проще позвонить */
+  header .tel{font-size:15px;font-weight:var(--mw);white-space:nowrap;text-decoration:none} header .tel:hover{color:var(--acc)}
 
   /* 1 обложка */
   .hero{padding:var(--s6) 0 0;position:relative}
@@ -99,7 +102,7 @@
   .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:var(--s6);border-top:1px solid var(--line);position:relative}
   .facts div{padding:var(--s3) var(--s3) var(--s3) 0;border-right:1px solid var(--line)}
   .facts div+div{padding-left:var(--s3)} .facts div:last-child{border-right:0}
-  .facts b{display:block;font-family:var(--head);font-stretch:140%;font-weight:300;font-size:var(--price);line-height:1.1}
+  .facts b{display:block;white-space:nowrap;font-family:var(--head);font-stretch:140%;font-weight:300;font-size:var(--price);line-height:1.1}
 
   /* 2 витрина */
   .head2{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);margin-bottom:var(--s5)}
@@ -137,7 +140,7 @@
   .vid .vtg .small{position:absolute;left:var(--s2);bottom:var(--s2)}
   .vid figcaption{display:flex;flex-direction:column;gap:6px;margin-top:var(--s2)}
   .vid .mdl{font-size:17px}
-  .gal-h{font-size:19px;font-weight:400;margin-top:var(--s6)}
+  .gal-h{font-size:18px;font-weight:400;margin-top:var(--s6)}
   .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--s3)}
   .gal .ph-img{display:block;aspect-ratio:4/3;border-radius:var(--r)}
   .gal.feat .ph-img:first-child{grid-column:span 2;aspect-ratio:auto}
@@ -223,6 +226,7 @@
   .msg{border:1px solid var(--line);padding:var(--s3);font-size:16px;line-height:1.7;white-space:pre-line}
   .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .btns .btn{width:100%}
+  .call a,.head2 .ctrl a{text-underline-offset:4px} .head2 .ctrl a:hover{color:var(--tx)} .head2 .ctrl span{white-space:nowrap} .head2 .ctrl .arrow{flex:none}
 
   footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s4)}
   footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);font-size:15px}
@@ -235,7 +239,7 @@
     .sec{padding:var(--s6) 0}
     nav{display:none}
     .lg{height:24px}
-    header .btn .full{display:none}
+    header .btn .full,header .tel{display:none}
     header .in{height:56px}
     .g{grid-template-columns:repeat(4,1fr)}
     .gl{grid-template-columns:repeat(4,1fr)}
@@ -275,7 +279,7 @@
     .insp .mk{left:calc((var(--x) - 12.5)*1%/.75);width:20px;height:20px;margin:-10px 0 0 -10px;font-size:11px;line-height:20px}
     .insp-list{display:flex}
     /* зоны нажатия на телефоне — не меньше 44 px по высоте */
-    .link,.card .more,footer a,.author a,header .in>a:first-child{display:inline-flex;align-items:center;min-height:44px}
+    .link,.card .more,footer a,.author a,.call a,.head2 .ctrl a,header .in>a:first-child{display:inline-flex;align-items:center;min-height:44px}
     footer a{min-width:44px;justify-content:center}
     summary{padding:10px 0} details{padding:14px 0}
     .facts4{grid-template-columns:1fr 1fr;row-gap:var(--s3)}
@@ -336,6 +340,18 @@
   .hf .rib-wrap{margin-bottom:var(--s5)} /* лента не прилипает к линии следующего блока, точки не обрезаются, 2026-11-17 */
   .hf .facts{background:linear-gradient(0deg,#000 60%,rgba(0,0,0,0))}
   /* 901–1439 px: машина меньше и правее (зад уходит за край экрана) — заголовок и абзац не ложатся на кузов; к 1440 плавно возвращается */
+  /* планшет: три видео в ряд, а не одно во весь экран (2026-12-05) */
+  @media (min-width:600px) and (max-width:900px){
+    .vid{flex:0 0 calc((100% - var(--pad) - 2*var(--gap))/3)}
+  }
+  /* небольшой ноутбук: цифры помещаются в строку, кнопки связи в столбик, заголовки шагов на одной высоте (2026-12-05) */
+  @media (min-width:901px) and (max-width:1100px){
+    :root{--price:22px}
+    .btns{grid-template-columns:1fr}
+    .steps h3{min-height:2.6em}
+    header .tel{display:none}
+    .head2 .ctrl span{white-space:normal;flex:none;width:8.5em}
+  }
   @media (min-width:901px) and (max-width:1439px){
     .hf .night{width:clamp(760px,70vw,1000px);right:calc(-1*var(--pad) - (1440px - 100vw)*.4)}
   }
@@ -359,7 +375,7 @@
 <header><div class="wrap in">
   <a href="#" aria-label="Маверик авто — наверх"><svg class="lg" viewBox="0 0 18180 3080" role="img" aria-label="Маверик авто"><use href="#logo"/></svg></a>
   <nav><a href="#cars">Машины</a><a href="#price">Цена</a><a href="#how">Как&nbsp;работаем</a><a href="#faq">Вопросы</a></nav>
-  <a class="btn" href="#fin">Подобрать<span class="full">&nbsp;машину</span></a>
+  <div class="hr"><a class="tel" href="tel:+79033484836">+7&nbsp;(903) 348-48-36</a><a class="btn" href="#fin">Подобрать<span class="full">&nbsp;машину</span></a></div>
 </div></header>
 
 <main>
@@ -395,8 +411,8 @@
 
 <section class="sec" id="cars"><div class="wrap">
   <div class="head2">
-    <div><h2>Машины с&nbsp;ценой под&nbsp;ключ</h2><p class="mute" style="margin-top:var(--s2)"><span class="num" data-to="63">63</span>&nbsp;предложения за&nbsp;последние три месяца в&nbsp;нашем канале. Цена полная&nbsp;— до&nbsp;вашего города, по&nbsp;курсу на&nbsp;дату поста.</p></div>
-    <div class="ctrl"><span>MAX&nbsp;· Telegram</span><button class="arrow" data-dir="-1" aria-label="Назад">←</button><button class="arrow" data-dir="1" aria-label="Вперёд">→</button></div>
+    <div><h2>Машины с&nbsp;ценой под&nbsp;ключ</h2><p class="mute" style="margin-top:var(--s2)"><span class="num" data-to="63">63</span>&nbsp;предложения в&nbsp;нашем канале с&nbsp;августа по&nbsp;ноябрь 2026&nbsp;года. Цена полная&nbsp;— до&nbsp;вашего города, по&nbsp;курсу на&nbsp;дату поста.</p></div>
+    <div class="ctrl"><span>Все машины&nbsp;— в&nbsp;<a href="https://max.ru/join/ax0hlLBl6UiMwNLd2MdbdoDK9DAL8ZFxV7zcWUSYWQE" target="_blank" rel="noopener">MAX</a> и&nbsp;<a href="https://t.me/avto_pod_zakaz30" target="_blank" rel="noopener">Telegram</a></span><button class="arrow" data-dir="-1" aria-label="Назад">←</button><button class="arrow" data-dir="1" aria-label="Вперёд">→</button></div>
   </div>
   <div class="tabs" role="group" aria-label="Откуда машина"><button class="tab on" data-f="all" aria-pressed="true">Все</button><button class="tab" data-f="eu" aria-pressed="false">Европа</button><button class="tab" data-f="ge" aria-pressed="false">Грузия и&nbsp;США</button><button class="tab" data-f="jp" aria-pressed="false">Япония через Грузию</button></div>
   <div class="strip">
@@ -486,7 +502,7 @@
   <div class="tabs gtabs" role="group" aria-label="Фотоотчёт по машине"><button class="tab on" data-g="m4" aria-pressed="true">BMW M4</button><button class="tab" data-g="v" aria-pressed="false">Mercedes V-Class</button><button class="tab" data-g="jetta" aria-pressed="false">Volkswagen Jetta</button><button class="tab" data-g="de" aria-pressed="false">Поездка в&nbsp;Германию</button></div>
   <div class="gpane" data-g="m4">
   <h3 class="gal-h">BMW M4 Competition для&nbsp;клиента из&nbsp;Астрахани</h3>
-  <p class="small mute">07/2022, 13&nbsp;300&nbsp;км. Купили в&nbsp;Германии, через Болгарию и&nbsp;Грузию привезли в&nbsp;Астрахань в&nbsp;августе 2025&nbsp;года. Клиенту обошлась в&nbsp;8&nbsp;500&nbsp;000&nbsp;₽ под&nbsp;ключ, с&nbsp;документами и&nbsp;доставкой.</p>
+  <p class="small mute">07/2022, 13&nbsp;300&nbsp;км. Купили в&nbsp;Германии, через Болгарию и&nbsp;Грузию привезли в&nbsp;Астрахань в&nbsp;августе 2025&nbsp;года. Клиенту обошлась в&nbsp;8&nbsp;500&nbsp;000&nbsp;₽ под&nbsp;ключ, с&nbsp;документами и&nbsp;доставкой. Это цена августа 2025&nbsp;года, до&nbsp;новых ставок утильсбора: сегодня расчёт будет другим.</p>
   <div class="gal feat"><a class="ph-img" href="img/bmw-m4/1-na-evakuatore.webp" target="_blank"><img src="img/bmw-m4/1-na-evakuatore.webp" alt="BMW M4 Competition на эвакуаторе" loading="lazy" width="1800" height="675"></a><a class="ph-img" href="img/bmw-m4/2-speredi.webp" target="_blank"><img src="img/bmw-m4/2-speredi.webp" alt="BMW M4 Competition: спереди" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/bmw-m4/3-szadi.webp" target="_blank"><img src="img/bmw-m4/3-szadi.webp" alt="BMW M4 Competition: сзади" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/bmw-m4/4-speredi-krupno.webp" target="_blank"><img src="img/bmw-m4/4-speredi-krupno.webp" alt="BMW M4 Competition: решётка и фары" loading="lazy" width="900" height="675"></a><a class="ph-img" href="img/bmw-m4/5-na-avtovoze.webp" target="_blank"><img src="img/bmw-m4/5-na-avtovoze.webp" alt="BMW M4 Competition на автовозе" loading="lazy" width="900" height="675"></a></div>
   </div>
   <div class="gpane" data-g="v" hidden>
@@ -522,7 +538,7 @@
 <section class="sec" id="faq"><div class="wrap g faq">
   <div class="l"><h2>Частые вопросы</h2></div>
   <div class="r">
-    <details open><summary>Цена может измениться?</summary><p>Нет. Цену под&nbsp;ключ фиксируем в&nbsp;договоре.</p></details>
+    <details open><summary>Цена может измениться?</summary><p>Цены на&nbsp;сайте&nbsp;— на&nbsp;дату поста, курс меняется. Точную цену считаем под&nbsp;вашу машину и&nbsp;фиксируем в&nbsp;договоре. После этого она не&nbsp;меняется.</p></details>
     <details><summary>Сколько ждать машину?</summary><p>До&nbsp;45&nbsp;дней от&nbsp;заявки до&nbsp;вашего дома. Машины из&nbsp;нашего канала&nbsp;— около 7&nbsp;дней.</p></details>
     <details><summary>Откуда вы&nbsp;привозите машины?</summary><p>Из&nbsp;Европы, Грузии и&nbsp;США. Там мы&nbsp;ищем, проверяем и&nbsp;выкупаем машины. Японские машины с&nbsp;правым рулём возим через Грузию: так дешевле, чем из&nbsp;Японии или через Владивосток.</p></details>
     <details><summary>На&nbsp;кого оформляется машина?</summary><p>На&nbsp;вас. Машина растаможивается и&nbsp;оформляется сразу на&nbsp;ваше имя&nbsp;— вы&nbsp;первый собственник в&nbsp;России.</p></details>
@@ -544,6 +560,7 @@
 Год от: …
 Город: …</div>
         <div class="btns"><a class="btn" href="https://max.ru/join/ax0hlLBl6UiMwNLd2MdbdoDK9DAL8ZFxV7zcWUSYWQE" target="_blank" rel="noopener">Написать в&nbsp;MAX</a><a class="btn ghost" href="https://t.me/+79033484836" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a><a class="btn ghost" id="wa" href="https://wa.me/79033484836" target="_blank" rel="noopener">Написать в&nbsp;WhatsApp</a><button class="btn ghost" type="button" id="copy" aria-live="polite">Скопировать текст</button></div>
+    <p class="call">Или позвоните: <a href="tel:+79033484836">+7&nbsp;(903) 348-48-36</a>, Сергей</p>
     <p class="small mute">Отвечаем обычно сразу. Каналы: MAX&nbsp;· Telegram&nbsp;· ВКонтакте&nbsp;· Авито</p>
   </div>
 </div></section>
@@ -563,8 +580,8 @@
 
 
 <script type="module" src="js/fin-road.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <script>
 (function(){
   const html=document.documentElement, q=new URLSearchParams(location.search);
@@ -588,9 +605,18 @@
       panes.forEach(p=>p.hidden=p.dataset.g!==t.dataset.g); if(window.ScrollTrigger) ScrollTrigger.refresh();});
   })();
 
-  /* заявка: шаблон сразу подставляется в WhatsApp; «Скопировать текст» кладёт его в буфер обмена */
-  const msg=document.getElementById('msg'), tpl=msg?msg.textContent.trim():'';
-  const wa=document.getElementById('wa'); if(wa&&tpl) wa.href='https://wa.me/79033484836?text='+encodeURIComponent(tpl);
+  /* заявка: шаблон сразу подставляется в WhatsApp; «Скопировать текст» кладёт его в буфер обмена.
+     «Хочу похожую» в карточке вписывает в шаблон эту машину: модель, год, цену и дату поста (2026-12-05) */
+  const msg=document.getElementById('msg'), wa=document.getElementById('wa'); let tpl='';
+  const setTpl=t=>{tpl=t.trim(); if(msg) msg.textContent=tpl; if(wa&&tpl) wa.href='https://wa.me/79033484836?text='+encodeURIComponent(tpl);};
+  if(msg) setTpl(msg.textContent);
+  document.querySelectorAll('.card .more').forEach(a=>a.addEventListener('click',()=>{
+    const c=a.closest('.card'), n=c.querySelector('.mdl'), y=c.querySelector('.body .small'), p=c.querySelector('.price .num'), d=(c.textContent.match(/пост от\s*([\d.]+)/)||[])[1];
+    if(!n) return;
+    const sp=t=>t.replace(/[\u00a0\u202f]/g,' ').trim(), price=p?'от '+Number(p.dataset.to).toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽ под ключ':''; /* цена не рвётся по строкам */
+    const car=[sp(n.textContent), y?sp(y.textContent.split('·')[0]):'', price].filter(Boolean).join(', ');
+    setTpl('Здравствуйте! Хочу похожую машину: '+car+(d?' (пост от '+d+')':'')+'.\nБюджет под ключ: …\nГород: …');
+  }));
   const cp=document.getElementById('copy');
   if(cp&&msg) cp.addEventListener('click',async()=>{
     try{ await navigator.clipboard.writeText(tpl); }
@@ -598,10 +624,10 @@
     cp.textContent='Скопировано'; clearTimeout(cp._t); cp._t=setTimeout(()=>{cp.textContent='Скопировать текст';},2000);
   });
 
-  /* панель на телефоне: после первого экрана, прячется над финалом */
-  const bar=document.querySelector('.mbar'), hero=document.querySelector('.hero'), fin=document.querySelector('#fin');
+  /* панель на телефоне: видна, пока главная кнопка первого экрана не на экране целиком (на маленьких телефонах — сразу); прячется над финалом (2026-12-05) */
+  const bar=document.querySelector('.mbar'), hero=document.querySelector('.hero .row .btn')||document.querySelector('.hero'), fin=document.querySelector('#fin');
   let pastHero=false, atFin=false; const upd=()=>bar.classList.toggle('on',pastHero&&!atFin);
-  new IntersectionObserver(e=>{pastHero=!e[0].isIntersecting;upd();}).observe(hero);
+  new IntersectionObserver(e=>{pastHero=e[0].intersectionRatio<.9;upd();},{threshold:.9}).observe(hero);
   new IntersectionObserver(e=>{atFin=e[0].isIntersecting;upd();}).observe(fin);
 
   /* фото проявляются в цвет, когда доходят до середины экрана; обложка — при наведении */
