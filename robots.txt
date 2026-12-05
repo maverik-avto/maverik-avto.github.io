@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /stil/
+
+Sitemap: https://maverik-avto.github.io/sitemap.xml
